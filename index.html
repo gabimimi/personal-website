@@ -134,18 +134,26 @@ h1,h2,h3,p{margin:0}
 .disc-p{position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;text-align:center;padding:0;box-shadow:6px 6px 0 var(--ink);cursor:pointer}
 .disc-p b{font-family:var(--display);font-weight:400;font-size:calc(var(--d)*.15);line-height:1;background:var(--paper);padding:.18em .3em .1em;border-radius:3px;max-width:88%;transform:rotate(-4deg)}
 .disc-p.on{box-shadow:6px 6px 0 var(--ink),0 0 0 9px var(--paper),0 0 0 12px var(--ink)}
-.p-info{position:absolute;left:34px;top:0;bottom:0;width:min(44%,470px);display:flex;flex-direction:column;justify-content:center;gap:16px;pointer-events:none}
+.p-info{position:absolute;left:34px;top:0;bottom:0;width:min(54%,620px);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 0;pointer-events:none}
 .p-info > *{pointer-events:auto}
-.p-info .page-title{padding:0;font-size:clamp(40px,6vw,84px)}
+.p-info .page-title{padding:0;font-size:clamp(34px,4.4vw,60px)}
 #p-detail.swap{animation:swap .45s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes swap{0%{transform:translateX(-60px) rotate(-5deg);opacity:0}100%{transform:none;opacity:1}}
-#p-detail h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;margin-bottom:4px}
-#p-detail .where{font-family:var(--accent);color:var(--red);margin-bottom:10px}
+#p-detail{min-height:0;overflow-y:auto;touch-action:pan-y;padding:20px 24px}
+#p-detail h3{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.05;margin-bottom:4px}
+#p-detail .txt{font-size:15.5px;line-height:1.5;margin-top:9px}
+.p-fig{margin:0 0 4px;border:3px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.p-fig img{display:block;width:100%;height:clamp(120px,25vh,230px);object-fit:contain;background:#fff}
+.p-fig figcaption{font-size:13.5px;padding:5px 10px;border-top:3px solid var(--ink);background:var(--cream)}
+.p-links{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 6px}
+.btn.sm{font-size:16px;padding:7px 14px 5px;box-shadow:4px 4px 0 var(--ink)}
+#p-detail .where{font-family:var(--accent);color:var(--red);font-size:15px;line-height:1.25;margin-bottom:10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tags span{border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font-size:14px;background:var(--cream)}
 .hint{font-size:14px}
-.p-arrows{display:flex;gap:10px}
-.p-arrows button{width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:var(--mustard);font-size:22px;line-height:1;box-shadow:3px 3px 0 var(--ink)}
+.p-arrows{display:flex;gap:10px;align-items:center}
+.p-arrows span{font-size:14px;margin-left:6px}
+.p-arrows button{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--mustard);font-size:22px;line-height:1;box-shadow:3px 3px 0 var(--ink)}
 .p-arrows button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 
 /* ---------- experience ---------- */
@@ -277,7 +285,8 @@ h1,h2,h3,p{margin:0}
   #side .logo canvas{width:34px;height:34px}
   #side .logo span{display:none}
   .p-info{left:18px;right:18px;width:auto;justify-content:flex-start;padding-top:14px;gap:10px}
-  .p-info .card{padding:16px 18px}
+  .p-info .card{padding:14px 16px;max-height:54vh}
+  .p-arrows span{display:none}
   .wall{padding:24px 10px}
   .disc{width:84px;height:84px}.face{inset:10px}.face b{font-size:24px}.ribbon{width:44px}
   .frame{width:96px;padding:8px}
@@ -370,8 +379,9 @@ h1,h2,h3,p{margin:0}
     <div class="p-arrows">
       <button id="p-prev" aria-label="Previous project">&#8593;</button>
       <button id="p-next" aria-label="Next project">&#8595;</button>
+      <span>Turn the wheel: scroll over it, drag it, or use the arrow keys.</span>
     </div>
-    <p class="hint">Scroll, drag the wheel, or use the arrow keys.</p>
+    
   </div>
 </section>
 
@@ -477,12 +487,40 @@ h1,h2,h3,p{margin:0}
    EDIT ME: content lives in these two lists
    ===================================================================== */
 const PROJECTS = [
-  {short:'FPGA scanner', title:'StripeScan', where:'6.205, digital systems lab', text:'A 3D scanner built on an FPGA: it projects stripes, reads them with a camera and triangulates depth.', tags:['SystemVerilog','FPGA','Vision'], bg:'p-check-red'},
-  {short:'RoomOS', title:'RoomOS', where:'6.5820, computer networks', text:'Devices that work out who is in the room using chirps, then message each other.', tags:['Networks','Simulation'], bg:'p-stripe-orange'},
-  {short:'Cancer detection', title:'Multimodal experiments for breast cancer detection', where:'Add course or lab', text:'Short description goes here.', tags:['Multimodal','ML'], bg:'p-pink'},
-  {short:'Course Compass', title:'Course-Compass', where:'The importance of AI security', text:'Short description goes here.', tags:['LLMs','Security'], bg:'p-stripe-green'},
-  {short:'Urban planning', title:'Urban planning project', where:'Data analysis and visualizations', text:'Short description goes here.', tags:['Data','Viz'], bg:'p-mustard'},
-  {short:'GitHub', title:'More on my GitHub', where:'Everything else', text:'Check my other projects in my GitHub.', tags:['Add link'], bg:'p-check-ink'}
+  {short:'3D scanner', bg:'p-check-red', title:'StripeScan: a 3D scanner on an FPGA',
+   where:'MIT 6.205 Digital Systems Lab, with Nameer Jabara and Issa Odeh',
+   img:'proj-stripescan.gif', alt:'A scanned rubber duck rotating in the live render', cap:'A rubber duck, scanned and rendered entirely on the FPGA.',
+   text:['We built a full color 3D scanner where one FPGA does everything. A red laser line falls on an object sitting on a turntable, a camera watches where the line lands, and the chip turns every lit pixel into a point in space. There is no CPU and no laptop anywhere in the loop.',
+         'The best part is that you watch the object appear on screen while it is still being scanned, and you can spin it with the board\u2019s buttons. A scan is up to 57,600 points in 34.7 seconds, with the laser located to 1/256 of a pixel.'],
+   links:[['GitHub repo','https://github.com/gabimimi/stripescan'],['Read the paper','https://drive.google.com/file/d/1yAsb0GyFqmrHKVi9rMmkTBI2oPTHupcr/view']]},
+  {short:'RoomOS', bg:'p-stripe-orange', title:'RoomOS: the room is the password',
+   where:'MIT 6.5820 Computer Networks, with Adan Abu Naaj',
+   img:'proj-roomos.png', alt:'Graph of chirps missed versus distance, inside the room and outside the door', cap:'Chirps missed inside the room versus outside the door.',
+   text:['What if being in the room was the password? A laptop plays a near-ultrasonic chirp every five seconds carrying a fresh random code. Your phone hears it, sends the code back, and you are in the room\u2019s chat. Walk out and you are dropped about 15 seconds later.',
+         'It works because sound, unlike Wi-Fi, mostly stops at walls. Inside the room a phone misses 2 to 7% of chirps; behind a closed door it misses up to 88%. There is nothing to install, it runs in the browser, and it keeps working with no Internet at all.'],
+   links:[['GitHub repo','https://github.com/gabimimi/roomos'],['Read the paper','https://drive.google.com/file/d/13zhSwGqd6iHJBHIUyRjRJu6ExIyanCpe/view']]},
+  {short:'Radiology AI', bg:'p-pink', title:'Reading mammograms like a radiologist',
+   where:'MIT computer vision final project, with Sebastian Cano',
+   img:'proj-mammogram.png', alt:'Diagram of the three model architectures, from image-only to hierarchical fusion', cap:'The three models we compared, from image-only to hierarchical.',
+   text:['We taught a model to read a mammogram the way a radiologist does: looking at the image and at the patient\u2019s context, like age and breast density. It doesn\u2019t give a diagnosis. It recommends the next step: routine screening, a short-term follow-up, or a biopsy.',
+         'The fun finding is that adding patient context took accuracy from 71% to 82%, but making the model four times bigger on top of that changed nothing. With public data and a single GPU, the bottleneck is the data, not the architecture.'],
+   links:[['GitHub repo','https://github.com/gabimimi/cv_final_project'],['Read the paper','https://drive.google.com/file/d/1_XWaUorzEohFsXZzdY3jKKUxUDzw89Ur/view']]},
+  {short:'Safe AI advisor', bg:'p-stripe-green', title:'An AI advisor that knows when not to answer',
+   where:'Course Compass, a planning assistant for MIT students',
+   img:'proj-advisor.jpg', alt:'Course Compass home screen', cap:'Course Compass: answers come with sources, or not at all.',
+   text:['Course Compass helps MIT students plan their degree, but the interesting part is everything it refuses to do. Before answering, it sorts each question into a lane. Factual questions get an answer grounded in the official catalog, with citations. Opinions about classes or professors get pointed to real evaluations. Personal, high-stakes questions get sent to a human advisor.',
+         'Building it taught me how to make an AI safe on purpose: decide what it must never improvise, make it show which lane it chose, and only let it speak when it has a source.'],
+   links:[['GitHub repo','https://github.com/gabimimi/course-compass']]},
+  {short:'Housing near transit', bg:'p-mustard', title:'Affordable Housing Near Transit',
+   where:'MIT interactive data visualization, with Arnav Verma and Hyemin (Helen) Bang, with guidance from MAPC',
+   img:'proj-housing.jpg', alt:'Map of Greater Boston showing how far you can travel in 10, 20 and 30 minutes and the housing projects in reach', cap:'The explorer: your reach by transit and the homes priced for you inside it.',
+   text:['A data story about who can actually afford to live near the T in Greater Boston. You scroll through the income gap and the two state laws that shape what gets built near stations, and then you put yourself on the map.',
+         'That last part is my favorite. Type your income and where you work, click anywhere, and you see how far you can get in 10, 20 and 30 minutes and which new homes in that reach are priced for you, today versus under a stronger affordability policy.'],
+   links:[['Open the live site','https://hyeminbang.com/vis-fp2/'],['GitHub repo','https://github.com/gabimimi/vis-fp2']]},
+  {short:'GitHub', bg:'p-check-ink', title:'More on my GitHub',
+   where:'Everything else',
+   text:['There is more where these came from, including a chat app for planning events, a speech coach, and the researcher search I built at J-PAL.'],
+   links:[['Open my GitHub','https://github.com/gabimimi']]}
 ];
 /* kind: gold | silver | bronze (medals) or mention (framed). From the Honors section of my resume. */
 const RIB = {py:['#d3222b','#fbf3e3','#2c4d9c'], a:['#2b6a6e','#efb42c','#2b6a6e'], b:['#2c4d9c','#fbf3e3','#2c4d9c'], c:['#6d8843','#fbf3e3','#d3222b']};
@@ -701,7 +739,7 @@ const discs = PROJECTS.map((p,i)=>{
 function layoutWheel(){
   const w = wheel.clientWidth, h = wheel.clientHeight; if(!w) return;
   if(w < 720){ WH.R = Math.min(w*0.6, h*0.36); WH.cx = w/2; WH.cy = h + WH.R*0.12; WH.base = -90; }
-  else { WH.R = Math.min(h*0.47, w*0.43); WH.cx = w + WH.R*0.12; WH.cy = h/2; WH.base = 180; }
+  else { WH.R = Math.min(h*0.44, w*0.36); WH.cx = w + WH.R*0.12; WH.cy = h/2; WH.base = 180; }
   wheel.style.setProperty('--d', Math.round(WH.R*0.56)+'px');
   wBody.style.width = wBody.style.height = (WH.R*1.36)+'px';
   wRing.style.width = wRing.style.height = (WH.R*2)+'px';
@@ -709,9 +747,19 @@ function layoutWheel(){
 }
 function showProject(i){
   const p = PROJECTS[i];
-  detail.innerHTML = '<h3></h3><p class="where"></p><p class="txt"></p><div class="tags"></div>';
-  $('h3',detail).textContent = p.title; $('.where',detail).textContent = p.where; $('.txt',detail).textContent = p.text;
-  p.tags.forEach(t=>{ const s=document.createElement('span'); s.textContent=t; $('.tags',detail).append(s); });
+  detail.innerHTML = '<h3></h3><p class="where"></p>';
+  $('h3',detail).textContent = p.title; $('.where',detail).textContent = p.where;
+  if(p.img){
+    const f = document.createElement('figure'); f.className = 'p-fig';
+    const a = document.createElement('a'); a.href = p.img; a.target = '_blank'; a.rel = 'noopener';
+    const im = document.createElement('img'); im.src = p.img; im.alt = p.alt || '';
+    const c = document.createElement('figcaption'); c.textContent = p.cap || '';
+    a.append(im); f.append(a, c); detail.append(f);
+  }
+  p.text.forEach(t=>{ const e = document.createElement('p'); e.className = 'txt'; e.textContent = t; detail.append(e); });
+  const l = document.createElement('div'); l.className = 'p-links';
+  (p.links||[]).forEach(([label,href],k)=>{ const a = document.createElement('a'); a.className = 'btn sm' + (k ? ' alt' : ''); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; l.append(a); });
+  detail.append(l); detail.scrollTop = 0;
   detail.classList.remove('swap'); void detail.offsetWidth; detail.classList.add('swap');
   discs.forEach((d,j)=>d.classList.toggle('on', j===i));
 }
@@ -737,6 +785,7 @@ function goProject(i){
 const nudge = d => { WH.target = (Math.round(WH.target/WH.step) - d)*WH.step; };
 let snapT;
 $('#projects').addEventListener('wheel', e=>{
+  if(e.target.closest('#p-detail') && detail.scrollHeight > detail.clientHeight + 2) return;
   e.preventDefault();
   WH.target -= clamp(e.deltaY + e.deltaX, -90, 90)*0.16;
   clearTimeout(snapT); snapT = setTimeout(snap, 150);
