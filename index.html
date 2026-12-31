@@ -158,7 +158,9 @@ h1,h2,h3,p{margin:0}
 .job .head{margin:-26px -28px 18px;padding:26px 28px 14px;border-bottom:3px solid var(--ink)}
 .job .head b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;background:var(--paper);padding:4px 12px 0;border-radius:3px;display:inline-block;transform:rotate(-2deg)}
 .job .role{font-family:var(--accent);font-size:20px;line-height:1.2}
-.job ul{margin:10px 0 0;padding-left:1.1em}
+.job ul{margin:10px 0 0;padding-left:1.1em;font-size:16px}
+.job .txt{font-size:16px;margin-top:10px}
+.job .when{color:var(--red);font-size:15px;margin-top:2px}
 .ph{color:#7a6c5c}
 
 /* ---------- olympic shelf ---------- */
@@ -198,6 +200,8 @@ h1,h2,h3,p{margin:0}
 .frame:hover,.frame:focus-visible{transform:translateY(-10px) rotate(0)}
 .cert{background:linear-gradient(135deg,#fffaf0,#efe2c8);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);padding:12px 8px 10px;text-align:center;font-family:Georgia,serif;font-size:10px;line-height:1.25;min-height:138px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .cert b{font-size:11.5px;letter-spacing:.02em}
+.cert em{font-style:normal;font-size:10px;color:#a3202a;letter-spacing:.03em}
+.shelf:last-child{margin-bottom:46px}
 .cert i{display:block;width:70%;border-top:1px solid #a8977c;margin-top:2px}
 .cert canvas{width:38px;height:38px;margin-top:auto}
 .lace-stand{width:150px;filter:drop-shadow(6px 6px 6px rgba(40,20,5,.35))}
@@ -221,7 +225,8 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- resume + contact ---------- */
 .center{min-height:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0}
-.cv{max-width:330px;justify-self:center;width:100%;min-height:430px;transform:rotate(3deg)}
+.cv{max-width:400px;justify-self:center;width:100%;min-height:0;padding:10px;transform:rotate(3deg)}
+.cv img{display:block;width:100%;height:auto}
 .cv .lines{flex:1}
 .stamp{position:absolute;right:-46px;bottom:-40px;width:150px}
 .show{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:30px 0 12vh}
@@ -369,21 +374,24 @@ h1,h2,h3,p{margin:0}
     <div class="thread">
       <div class="job card" data-fly="l">
         <div class="head p-stripe-orange"><b>Clockwork</b></div>
-        <p class="role">Role title <span class="ph">(dates)</span></p>
-        <ul class="ph"><li>What you built</li><li>What it changed</li></ul>
+        <p class="role">Software Engineering Intern, Monitoring Team</p>
+        <p class="when">Clockwork Systems, Palo Alto, CA. Summer 2026</p>
+        <p class="txt">I spent the summer on the monitoring team building an LLM agent that keeps an eye on GPU clusters on its own. I owned it end to end: an MCP server exposes the cluster’s telemetry, so when a distributed training job fails you can ask what went wrong in plain language and get to the root cause.</p><p class="txt">To keep it cheap to run at scale, I designed the investigation in tiers. It first classifies what you’re asking, caches what it has already learned in the session, and stops early once it’s confident, so it spends far fewer tokens.</p><p class="txt">I also built the synthetic data for a fine-tuning pipeline (SFT/LoRA) to train a small, specialized diagnostic model for GPU failures, as a self-hosted alternative to prompting a frontier model.</p>
       </div>
       <div class="job card" data-fly="r">
         <div class="head p-check-red"><b>Itaú</b></div>
-        <p class="role">Role title <span class="ph">(dates)</span></p>
-        <ul class="ph"><li>What you built</li><li>What it changed</li></ul>
+        <p class="role">Software Engineer Intern, Data Analysis and Modeling</p>
+        <p class="when">Itaú Unibanco, São Paulo, Brazil. Summer 2025</p>
+        <p class="txt">I worked with the Credit Risk Modeling team, reviewing and improving the IRB-compliant models that classify risk for a portfolio of more than R$580B.</p><p class="txt">Along the way I found that the models were misclassifying some high-risk regular customers, and I fixed it, which made them better at telling apart clients whose credit profile had deteriorated.</p>
       </div>
       <div class="job card" data-fly="l">
         <div class="head p-stripe-green"><b>J-PAL</b></div>
-        <p class="role">Role title <span class="ph">(dates)</span></p>
-        <ul class="ph"><li>What you worked on</li><li>What it changed</li></ul>
+        <p class="role">Software Engineering Intern, Data Analysis and ML Infrastructure</p>
+        <p class="when">Abdul Latif Jameel Poverty Action Lab, MIT. Present</p>
+        <p class="txt">I support research on the societal impacts of AI: cleaning data, running exploratory analysis and documenting it, in Python and Stata.</p><p class="txt">My main project is an NLP agent that takes a large, messy dataset of J-PAL-affiliated and partner researchers, works out which entries are the same person, and pulls their research interests into a searchable database.</p><p class="txt">The idea is that you can ask in plain language who works on a topic and get matched to the right researchers, which makes finding experts and scoping the literature for policy work much faster.</p>
       </div>
       <div class="job card" data-fly="r">
-        <p class="role" style="margin-bottom:14px">You can learn more about my experience in my resume.</p>
+        <p class="role" style="margin-bottom:14px">You can learn more about my other experiences in my resume.</p>
         <button class="btn" data-go="resume">Open the resume page</button>
       </div>
     </div>
@@ -417,10 +425,11 @@ h1,h2,h3,p{margin:0}
   <div class="wrap center">
     <div>
       <h1 class="page-title" data-split>Resume</h1>
-      <p class="lede" style="margin-bottom:26px">Download the most recent version of my resume.</p>
-      <a class="btn" href="resume.pdf" download>Download resume (PDF)</a>
+      <p class="lede" style="margin-bottom:14px">Download the most recent version of my resume.</p>
+      <p style="max-width:30em;margin-bottom:26px">B.S. in Computer Science and Engineering with a minor in Economics at MIT. I speak Spanish, Portuguese and English.</p>
+      <a class="btn" href="resume.pdf" download="Gabriela-Miranda-Resume.pdf">Download resume (PDF)</a>
     </div>
-    <div class="sheet cv" data-fly="r"><div class="course">Gabriela Miranda</div><p class="ph">resume.pdf preview goes here</p><div class="lines"></div><div class="stamp"><canvas class="nan" data-size="150" data-color="#d3222b" data-spin="2"></canvas></div></div>
+    <div class="sheet cv" data-fly="r"><a href="resume.pdf" target="_blank" rel="noopener"><img src="resume-preview.jpg" alt="Preview of my resume, opens the PDF"></a><div class="stamp"><canvas class="nan" data-size="150" data-color="#d3222b" data-spin="2"></canvas></div></div>
   </div>
 </section>
 
@@ -458,21 +467,18 @@ const PROJECTS = [
   {short:'Urban planning', title:'Urban planning project', where:'Data analysis and visualizations', text:'Short description goes here.', tags:['Data','Viz'], bg:'p-mustard'},
   {short:'GitHub', title:'More on my GitHub', where:'Everything else', text:'Check my other projects in my GitHub.', tags:['Add link'], bg:'p-check-ink'}
 ];
-/* kind: gold | silver | bronze (medals) or mention (framed). Every entry below is a placeholder. */
+/* kind: gold | silver | bronze (medals) or mention (framed). From the Honors section of my resume. */
 const RIB = {py:['#d3222b','#fbf3e3','#2c4d9c'], a:['#2b6a6e','#efb42c','#2b6a6e'], b:['#2c4d9c','#fbf3e3','#2c4d9c'], c:['#6d8843','#fbf3e3','#d3222b']};
 const SHELVES = [
-  { top:[ {kind:'mention', title:'Honorable mention', detail:'Olympiad name, year (placeholder)'},
+  { top:[ {kind:'mention', title:'Record team score', tag:'IMO 2022', detail:'Record-breaking Paraguayan team score, International Math Olympiad (IMO) 2022'},
           {kind:'lace'},
-          {kind:'mention', title:'Honorable mention', detail:'Olympiad name, year (placeholder)'} ],
-    hang:[ {kind:'gold',   mark:'1', len:120, rib:RIB.py, title:'Gold medal',   detail:'National olympiad, year (placeholder)'},
-           {kind:'silver', mark:'2', len:90,  rib:RIB.a,  title:'Silver medal', detail:'Olympiad name, year (placeholder)'},
-           {kind:'gold',   mark:'1', len:140, rib:RIB.py, title:'Gold medal',   detail:'National olympiad, year (placeholder)'},
-           {kind:'bronze', mark:'3', len:100, rib:RIB.b,  title:'Bronze medal', detail:'Olympiad name, year (placeholder)'} ] },
-  { top:[ {kind:'mention', title:'Honorable mention', detail:'Olympiad name, year (placeholder)'},
-          {kind:'mention', title:'Special prize', detail:'Olympiad name, year (placeholder)'} ],
-    hang:[ {kind:'bronze', mark:'3', len:110, rib:RIB.c,  title:'Bronze medal', detail:'Olympiad name, year (placeholder)'},
-           {kind:'silver', mark:'2', len:135, rib:RIB.b,  title:'Silver medal', detail:'Olympiad name, year (placeholder)'},
-           {kind:'bronze', mark:'3', len:95,  rib:RIB.a,  title:'Bronze medal', detail:'Olympiad name, year (placeholder)'} ] }
+          {kind:'mention', title:'Honorable mention', tag:'IMO 2022', detail:'International Math Olympiad (IMO), 2022'} ],
+    hang:[ {kind:'silver', mark:'2', len:120, rib:RIB.a,  title:'Silver medal', detail:'Pan-American Girls Math Olympiad (PAGMO), 2021'},
+           {kind:'silver', mark:'2', len:95,  rib:RIB.py, title:'Silver medal', detail:'Iberoamerican Mayo Math Olympiad, 2020'},
+           {kind:'bronze', mark:'3', len:135, rib:RIB.b,  title:'Bronze medal', detail:'Cono Sur Math Olympiad, 2020'} ] },
+  { top:[ {kind:'mention', title:'Honorable mention', tag:'Ibero 2022', detail:'Iberoamerican Math Olympiad, 2022'},
+          {kind:'mention', title:'Honorable mention', tag:'IGO 2022', detail:'International Geometry Olympiad (IGO), 2022'} ],
+    hang:[] }
 ];
 
 /* ===================================================================== */
@@ -594,10 +600,10 @@ $$('[data-split]').forEach(el=>{
   const item = (m,i) => {
     if(m.kind==='lace') return `<div class="lace-stand"><canvas class="nan" data-size="150" data-color="#d3222b" data-spin="1"></canvas></div>`;
     const tip = `data-tip="${esc(m.title)}|${esc(m.detail)}" tabindex="0"`;
-    if(m.kind==='mention') return `<div class="frame" style="--tilt:${[-3,2,-1.5][i%3]}deg" ${tip}><div class="cert"><b>${esc(m.title)}</b><i></i><i></i><i></i><canvas class="nan" data-size="38" data-color="#d3222b"></canvas></div></div>`;
+    if(m.kind==='mention') return `<div class="frame" style="--tilt:${[-3,2,-1.5][i%3]}deg" ${tip}><div class="cert"><b>${esc(m.title)}</b>${m.tag?`<em>${esc(m.tag)}</em>`:''}<i></i><i></i><i></i><canvas class="nan" data-size="38" data-color="#d3222b"></canvas></div></div>`;
     return `<div class="medal ${m.kind}" style="--len:${m.len}px;--c1:${m.rib[0]};--c2:${m.rib[1]};--c3:${m.rib[2]}" ${tip}><i class="hook"></i><i class="ribbon"></i><i class="loop"></i><div class="disc"><div class="face"><canvas class="nan" data-size="84" data-color="${engr[m.kind]}"></canvas><b>${esc(m.mark)}</b></div></div></div>`;
   };
-  $('#wall').innerHTML = SHELVES.map(s=>`<div class="shelf"><div class="on-top">${s.top.map(item).join('')}</div><div class="plank"></div><div class="hang">${s.hang.map(item).join('')}</div></div>`).join('');
+  $('#wall').innerHTML = SHELVES.map(s=>`<div class="shelf"><div class="on-top">${s.top.map(item).join('')}</div><div class="plank"></div>${s.hang.length?`<div class="hang">${s.hang.map(item).join('')}</div>`:''}</div>`).join('');
 
   const plate = $('#plate');
   const showTip = (el, x, y) => {
