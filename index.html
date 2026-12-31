@@ -151,10 +151,15 @@ h1,h2,h3,p{margin:0}
 /* ---------- experience ---------- */
 .thread{position:relative;padding:30px 0 12vh}
 .thread::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px dashed var(--red);transform:translateX(-2px)}
-.job{position:relative;width:calc(50% - 44px);margin-bottom:9vh}
-.job:nth-child(even){margin-left:calc(50% + 44px)}
-.job::before{content:"";position:absolute;top:34px;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--ink);right:-57px}
-.job:nth-child(even)::before{right:auto;left:-57px}
+.xp-row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;margin-bottom:9vh}
+.xp-row::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+.xp-row.flip .job{order:2}
+.job{position:relative}
+.snap{margin:0;justify-self:center;width:100%;max-width:430px;background:#fffdf6;border:1px solid #cdbd9f;padding:12px 12px 10px;box-shadow:3px 4px 0 #e6d9bf,10px 16px 22px rgba(40,20,5,.3);rotate:var(--tilt)}
+.snap.tall{max-width:310px}
+.snap img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4/3);object-fit:cover}
+.snap figcaption{font-family:var(--accent);font-size:16px;line-height:1.25;text-align:center;padding-top:10px}
+.xp-end{position:relative;max-width:440px;margin:0 auto;text-align:center}
 .job .head{margin:-26px -28px 18px;padding:26px 28px 14px;border-bottom:3px solid var(--ink)}
 .job .head b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;background:var(--paper);padding:4px 12px 0;border-radius:3px;display:inline-block;transform:rotate(-2deg)}
 .job .role{font-family:var(--accent);font-size:20px;line-height:1.2}
@@ -249,8 +254,10 @@ h1,h2,h3,p{margin:0}
   .papers{grid-template-columns:1fr;max-width:420px;margin:0 auto}
   .center{grid-template-columns:1fr}
   .thread::before{left:10px}
-  .job,.job:nth-child(even){width:auto;margin-left:44px}
-  .job::before,.job:nth-child(even)::before{left:-47px;right:auto}
+  .xp-row{grid-template-columns:1fr;gap:26px;padding-left:44px}
+  .xp-row::before{left:10px;top:44px}
+  .xp-row.flip .job{order:0}
+  .xp-end{margin-left:44px}
   .show a,.show a:nth-child(1),.show a:nth-child(2){grid-column:span 6;min-height:120px}
   .hero{grid-template-rows:auto 280px 80px 200px;height:auto}
   .t-title{container-type:inline-size}
@@ -372,25 +379,34 @@ h1,h2,h3,p{margin:0}
     <h1 class="page-title" data-split>Experience</h1>
     <p class="lede">Where I've worked so far.</p>
     <div class="thread">
-      <div class="job card" data-fly="l">
-        <div class="head p-stripe-orange"><b>Clockwork</b></div>
-        <p class="role">Software Engineering Intern, Monitoring Team</p>
-        <p class="when">Clockwork Systems, Palo Alto, CA. Summer 2026</p>
-        <p class="txt">I spent the summer on the monitoring team building an LLM agent that keeps an eye on GPU clusters on its own. I owned it end to end: an MCP server exposes the cluster’s telemetry, so when a distributed training job fails you can ask what went wrong in plain language and get to the root cause.</p><p class="txt">To keep it cheap to run at scale, I designed the investigation in tiers. It first classifies what you’re asking, caches what it has already learned in the session, and stops early once it’s confident, so it spends far fewer tokens.</p><p class="txt">I also built the synthetic data for a fine-tuning pipeline (SFT/LoRA) to train a small, specialized diagnostic model for GPU failures, as a self-hosted alternative to prompting a frontier model.</p>
+      <div class="xp-row">
+        <div class="job card" data-fly="l">
+          <div class="head p-stripe-orange"><b>Clockwork</b></div>
+          <p class="role">Software Engineering Intern, Monitoring Team</p>
+          <p class="when">Clockwork Systems, Palo Alto, CA. Summer 2026</p>
+          <p class="txt">I spent the summer on the monitoring team building an LLM agent that keeps an eye on GPU clusters on its own. I owned it end to end: an MCP server exposes the cluster’s telemetry, so when a distributed training job fails you can ask what went wrong in plain language and get to the root cause.</p><p class="txt">To keep it cheap to run at scale, I designed the investigation in tiers. It first classifies what you’re asking, caches what it has already learned in the session, and stops early once it’s confident, so it spends far fewer tokens.</p><p class="txt">I also built the synthetic data for a fine-tuning pipeline (SFT/LoRA) to train a small, specialized diagnostic model for GPU failures, as a self-hosted alternative to prompting a frontier model.</p>
+        </div>
+        <figure class="snap" data-fly="r" style="--tilt:3deg"><img style="--ar:1100/825" src="xp-clockwork.jpg" alt="Four interns around an orange and yellow underwater robot at Stanford"><figcaption>me and some of my co-interns roaming around Stanford!</figcaption></figure>
       </div>
-      <div class="job card" data-fly="r">
-        <div class="head p-check-red"><b>Itaú</b></div>
-        <p class="role">Software Engineer Intern, Data Analysis and Modeling</p>
-        <p class="when">Itaú Unibanco, São Paulo, Brazil. Summer 2025</p>
-        <p class="txt">I worked with the Credit Risk Modeling team, reviewing and improving the IRB-compliant models that classify risk for a portfolio of more than R$580B.</p><p class="txt">Along the way I found that the models were misclassifying some high-risk regular customers, and I fixed it, which made them better at telling apart clients whose credit profile had deteriorated.</p>
+      <div class="xp-row flip">
+        <div class="job card" data-fly="r">
+          <div class="head p-stripe-green"><b>J-PAL</b></div>
+          <p class="role">Software Engineering Intern, Data Analysis and ML Infrastructure</p>
+          <p class="when">Abdul Latif Jameel Poverty Action Lab, MIT. Spring 2026</p>
+          <p class="txt">I supported research on the societal impacts of AI: cleaning data, running exploratory analysis and documenting it, in Python and Stata.</p><p class="txt">My main project was an NLP agent that takes a large, messy dataset of J-PAL-affiliated and partner researchers, works out which entries are the same person, and pulls their research interests into a searchable database.</p><p class="txt">The idea is that you can ask in plain language who works on a topic and get matched to the right researchers, which makes finding experts and scoping the literature for policy work much faster.</p>
+        </div>
+        <figure class="snap tall" data-fly="l" style="--tilt:-2.5deg"><img style="--ar:891/1100" src="xp-jpal.jpg" alt="Gabriela with Professor Esther Duflo in an MIT classroom"><figcaption>me and Professor Duflo (I’m a big fan!)</figcaption></figure>
       </div>
-      <div class="job card" data-fly="l">
-        <div class="head p-stripe-green"><b>J-PAL</b></div>
-        <p class="role">Software Engineering Intern, Data Analysis and ML Infrastructure</p>
-        <p class="when">Abdul Latif Jameel Poverty Action Lab, MIT. Present</p>
-        <p class="txt">I support research on the societal impacts of AI: cleaning data, running exploratory analysis and documenting it, in Python and Stata.</p><p class="txt">My main project is an NLP agent that takes a large, messy dataset of J-PAL-affiliated and partner researchers, works out which entries are the same person, and pulls their research interests into a searchable database.</p><p class="txt">The idea is that you can ask in plain language who works on a topic and get matched to the right researchers, which makes finding experts and scoping the literature for policy work much faster.</p>
+      <div class="xp-row">
+        <div class="job card" data-fly="l">
+          <div class="head p-check-red"><b>Itaú</b></div>
+          <p class="role">Software Engineer Intern, Data Analysis and Modeling</p>
+          <p class="when">Itaú Unibanco, São Paulo, Brazil. Summer 2025</p>
+          <p class="txt">I worked with the Credit Risk Modeling team, reviewing and improving the IRB-compliant models that classify risk for a portfolio of more than R$580B.</p><p class="txt">Along the way I found that the models were misclassifying some high-risk regular customers, and I fixed it, which made them better at telling apart clients whose credit profile had deteriorated.</p>
+        </div>
+        <figure class="snap" data-fly="r" style="--tilt:2deg"><img style="--ar:1100/693" src="xp-itau.jpg" alt="Group photo of the intern batch at Itaú"><figcaption>interns in the batch + directives</figcaption></figure>
       </div>
-      <div class="job card" data-fly="r">
+      <div class="xp-end card" data-fly="u">
         <p class="role" style="margin-bottom:14px">You can learn more about my other experiences in my resume.</p>
         <button class="btn" data-go="resume">Open the resume page</button>
       </div>
